@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Planner</title>
+<style>
+  body {
+    font-family: Arial;
+    background: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .container {
+    background: #909691;
+    padding: 20px;
+    border-radius: 50px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  input {
+    margin-top: 15px;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 15px;
+    
+  }
+  
+
+  input[type="text"] {
+    width: 70%;
+    margin-right: 10px;
+  }
+
+  .addButton {
+    width: 25%;
+    cursor: pointer;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 55px;
+    width: 150px;
+    height: 35px;
+  }
+
+  button:hover {
+    background: #45a049;
+    
+  }
+
+  .display {
+    margin-top: 20px;
+  }
+
+  .display p {
+    background: #f9f9f9;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+  }
+
+  .display button {
+    float: right;
+    background: #f44336;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100px;
+    height: 25px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Daily Planner</h1>
+  <input type="text" id="task-input" placeholder="Enter a task">
+  <button class="addButton" type="button" onclick="addTask()">Add</button>
+
+  <div class="display" id="display"></div>
+</div>
+
+<script>
+  var taskInput = document.getElementById("task-input");
+  var display = document.getElementById("display");
+  var tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+  
+  console.log(tasks)
+
+  function renderTasks() {
+    display.innerHTML = "";
+    for (var i = 0; i < tasks.length; i++) {
+      display.innerHTML += "<p>" + tasks[i] + 
+        " <button onclick='deleteTask(" + i + ")'>Delete</button></p>";
+    }
+  }
+
+  function addTask() {
+    var newTask = taskInput.value;
+    if (newTask !== "") {
+      tasks.push(newTask);
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+      taskInput.value = "";
+      renderTasks();
+    }
+  }
+
+  function deleteTask(index) {
+    tasks.splice(index, 1);
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+    renderTasks();
+  }
+
+  renderTasks(); 
+</script>
+
+</body>
+</html>
